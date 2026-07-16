@@ -19,6 +19,7 @@ import type Immutable from 'immutable';
 
 import type FetchError from 'logic/errors/FetchError';
 import type { DataTieringConfig } from 'components/indices/data-tiering';
+import type { IndexArchiveBinding } from 'components/indices/archive/types';
 import type { Attribute } from 'stores/PaginationTypes';
 import type { QualifiedUrl } from 'routing/Routes';
 import type User from 'logic/users/User';
@@ -48,11 +49,6 @@ interface NavigationBadge {
   component: React.ComponentType;
   // Active badges replace the built-in notification badge, so they must render the notification count themselves.
   useCondition: () => boolean;
-}
-
-interface SystemOverviewSection {
-  key: string;
-  component: React.ComponentType;
 }
 
 interface PluginPages {
@@ -214,6 +210,7 @@ type IndexRetentionConfig = {
 
 type StreamsOverviewTableElement = {
   attributeName: string;
+  group?: 'routing' | 'performance';
   attributes: Array<Attribute>;
   columnRenderers: ColumnRenderersByAttribute<Stream>;
   // Optional map of column id → backend metric fields. Plugins use this to plug their
@@ -430,10 +427,7 @@ declare module 'graylog-web-plugin/plugin' {
     dataTiering?: Array<DataTiering>;
     defaultNavigation?: Array<PluginNavigation>;
     navigationItems?: Array<PluginNavigationItems>;
-    // Status badges rendered in the top navigation, left of the notification badge.
     'navigation.badges'?: Array<NavigationBadge>;
-    // Content sections rendered at the top of the System Overview page, below the page navigation.
-    'systemOverview.sections'?: Array<SystemOverviewSection>;
     globalNotifications?: Array<GlobalNotification>;
     helpMenu?: Array<HelpMenuItem>;
     fieldValueProviders?: Array<FieldValueProvider>;
@@ -464,6 +458,7 @@ declare module 'graylog-web-plugin/plugin' {
       useCondition?: () => boolean;
     }>;
     indexRetentionConfig?: Array<IndexRetentionConfig>;
+    'indices.archive'?: Array<IndexArchiveBinding>;
     inputsBadgeProviders?: Array<{
       useCondition: () => { hasIssues: boolean; title: string };
     }>;

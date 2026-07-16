@@ -14,17 +14,12 @@
  * along with this program. If not, see
  * <http://www.mongodb.com/licensing/server-side-public-license>.
  */
-import NotificationsNavTab from 'components/notifications/NotificationsNavTab';
-import Routes from 'routing/Routes';
+import useIndexArchive from 'components/indices/archive/useIndexArchive';
 
-const SYSTEM_OVERVIEW_TABS = [
-  { description: 'Overview', path: Routes.SYSTEM.OVERVIEW },
-  {
-    description: 'Notifications',
-    path: Routes.SYSTEM.NOTIFICATIONS,
-    permissions: 'notifications:read',
-    BadgeComponent: NotificationsNavTab,
-  },
-];
+const useCanArchive = (): boolean => {
+  const archive = useIndexArchive();
 
-export default SYSTEM_OVERVIEW_TABS;
+  return archive?.useCanArchive() ?? false;
+};
+
+export default useCanArchive;
